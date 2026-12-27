@@ -1,8 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio & Ahlesunnat Portal
+
+A modern web application built with [Next.js](https://nextjs.org), designed to showcase portfolio work alongside a built-in content management system for projects, blog posts, and team members.
+
+---
 
 ## Getting Started
 
-First, run the development server:
+First, install dependencies and run the development server:
 
 ```bash
 npm run dev
@@ -14,35 +18,46 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-## Content admin
+---
 
-Projects, blog posts, and team members are managed at [http://localhost:3000/admin](http://localhost:3000/admin).
+## Content Admin Setup
 
-1. Copy `.env.example` to `.env.local`.
-2. Set a strong `ADMIN_PASSWORD` and a long, random `ADMIN_SESSION_SECRET`.
+Projects, blog posts, and team members are managed through the built-in admin panel at `http://localhost:3000/admin`.
+
+1. Copy `.env.example` to `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+2. Set a strong `ADMIN_PASSWORD` and a long, random `ADMIN_SESSION_SECRET` inside `.env.local`.
 3. Restart the development server and sign in at `/admin`.
 
-Content is stored in `content/content.json`. This file-backed setup works for local development and Node hosting with a persistent writable filesystem. For serverless hosting, move the functions in `lib/content.ts` to a persistent database before production deployment.
+### Storage Note
+Content is stored locally in `content/content.json`. This file-backed setup works for local development and Node.js hosting with a persistent writable filesystem. If deploying to a serverless environment (such as Vercel), migrate the functions in `lib/content.ts` to a persistent database before going live.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure & Tech Stack
 
-## Learn More
+- **Framework:** [Next.js](https://nextjs.org) (App Router)
+- **Styling & Fonts:** Optimized with [`next/font`](https://nextjs.org) using [Geist](https://vercel.com)
+- **Main Entry:** Edit `app/page.tsx` to customize the home page (changes auto-update in development).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You can deploy this application on any Node.js server with persistent storage or via the [Vercel Platform](https://vercel.com) (after configuring a database for content persistence). Check the [Next.js Deployment Documentation](https://nextjs.org) for more details.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Disclaimer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# portfolio
-# ahlesunnatPortal
+This repository and its code are provided for educational, informational, and personal use. The author assumes no responsibility or liability for how this codebase is used, modified, or deployed by third parties, and holds no affiliation with external projects derived from it.
+
+---
+
+## Support
+
+If you find this project useful, feel free to leave a **star** ⭐ on the repository!
